@@ -67,6 +67,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+}
+
+#reviews,
+#around,
+#homes,
+#contact {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -429,7 +437,7 @@ blockquote p {
   line-height: 1.55;
 }
 
-blockquote p::before {
+blockquote p:not(.stars):not(.review-translation)::before {
   content: "“";
   color: var(--gold);
   font-family: Fraunces, Georgia, serif;
@@ -438,7 +446,7 @@ blockquote p::before {
   margin-right: 0.08em;
 }
 
-blockquote p::after {
+blockquote p:not(.stars):not(.review-translation)::after {
   content: "”";
   color: var(--gold);
   font-family: Fraunces, Georgia, serif;
@@ -659,6 +667,338 @@ cite span {
   line-height: 1.55;
 }
 
+
+/* Around here / basecamp */
+.around {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem 1rem;
+}
+
+.around h2,
+.seasons h2,
+.stay-types h2 {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.around-lead,
+.seasons-lead,
+.stay-types p {
+  margin: 0 auto 1.75rem;
+  max-width: 40rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.around-photo {
+  margin: 0 0 1.75rem;
+}
+
+.around-photo img {
+  display: block;
+  width: 100%;
+  height: min(26rem, 58vw);
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+
+.around-photo figcaption,
+.place-card figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: #7a6d61;
+  line-height: 1.4;
+}
+
+.around-photo figcaption a,
+.place-card figcaption a {
+  color: #7a6d61;
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.place-card img {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--bg-deep);
+}
+
+.place-card-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.place-card h3,
+.season-grid h3,
+.around-sub {
+  margin: 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.place-card p,
+.season-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.around-note {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #7a6d61;
+}
+
+.around-sub {
+  margin: 2.15rem 0 0.85rem;
+  text-align: center;
+  font-size: 1.35rem;
+}
+
+.local-list {
+  list-style: none;
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.local-list li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  color: var(--muted);
+}
+
+.local-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Seasons */
+.seasons {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.25rem;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.season-grid article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 8px 8px;
+  padding: 1.2rem 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+}
+
+/* Weekend or monthly */
+.stay-types {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 0.5rem;
+  text-align: center;
+}
+
+/* Reviews extras */
+.stars {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--gold);
+}
+
+blockquote .stars {
+  margin-bottom: -0.35rem;
+}
+
+.reviews-more {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.reviews-more a {
+  text-decoration: none;
+}
+
+.reviews-more a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.reviews-page {
+  padding-top: 2.75rem;
+}
+
+.reviews-page h1 {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  font-size: clamp(1.85rem, 4vw, 2.7rem);
+}
+
+.reviews-lead {
+  margin: 0 auto 1.75rem;
+  max-width: 36rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+
+@media (max-width: 960px) {
+  .place-grid,
+  .season-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* Review carousel */
+.review-carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "prev viewport next"
+    "dots dots dots";
+  align-items: center;
+  gap: 0.75rem 0.55rem;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .review-carousel {
+    max-width: 68rem;
+  }
+}
+
+.carousel-viewport {
+  grid-area: viewport;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.55s ease;
+  will-change: transform;
+}
+
+.carousel-slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0 0.4rem;
+  height: auto;
+}
+
+.carousel-btn {
+  grid-area: next;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-prev { grid-area: prev; }
+.carousel-next { grid-area: next; }
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--paper);
+}
+
+.carousel-btn span {
+  display: block;
+  margin-top: -0.1em;
+}
+
+.carousel-dots {
+  grid-area: dots;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c8b8a6;
+  cursor: pointer;
+}
+
+.carousel-dot.is-active {
+  background: var(--accent);
+}
+
+.review-translation {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 /* Mobile */
 @media (max-width: 720px) {
   .site-header {
@@ -777,10 +1117,54 @@ cite span {
   .site-footer {
     padding: 1rem 1.15rem 1.25rem;
   }
+
+  .around,
+  .seasons {
+    padding: 2.25rem 1.15rem 0.5rem;
+  }
+
+  .around-photo img {
+    height: 14rem;
+  }
+
+  .place-grid,
+  .season-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .place-card img {
+    height: 14rem;
+  }
+
+  .stay-types {
+    padding: 2rem 1.15rem 0.25rem;
+  }
+
+
+  .review-carousel {
+    gap: 0.55rem 0.25rem;
+  }
+
+  .carousel-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1.5rem;
+  }
+
+  .carousel-slide {
+    padding: 0 0.2rem;
+  }
+  .reviews-page {
+    padding-top: 2rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .carousel-track {
+    transition: none;
   }
 }
