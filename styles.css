@@ -1168,3 +1168,114 @@ blockquote .stars {
     transition: none;
   }
 }
+
+/* Meet your host */
+#host {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.host {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3.5rem;
+}
+
+.host-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem 2.25rem;
+  align-items: center;
+  max-width: 52rem;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 8px 8px;
+  padding: 2rem 2.25rem 2.1rem;
+}
+
+.host-photo {
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--gold);
+  color: var(--accent);
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.host-photo span {
+  margin-top: -0.15em;
+}
+
+.host-body h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.host-body p {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.host-body .host-sign {
+  margin: 0.35rem 0 0;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 720px) {
+  .host {
+    padding: 1rem 1.15rem 2.5rem;
+  }
+
+  .host-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1.15rem;
+    padding: 1.6rem 1.25rem 1.7rem;
+  }
+
+  .host-photo {
+    width: 7.5rem;
+    height: 7.5rem;
+    font-size: 3.2rem;
+  }
+}
+
+/* About Buenobgood: company monogram + owner line */
+.host-monogram {
+  font-style: normal;
+  background: var(--accent);
+  color: #fff6ec;
+  box-shadow: 0 0 0 2px var(--gold);
+  border-color: var(--paper);
+}
+
+.host-body .host-owner {
+  margin: 1rem 0 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* Keep the six nav links on one row on phones */
+@media (max-width: 720px) {
+  .site-nav {
+    column-gap: 0.4rem;
+  }
+}
