@@ -62,7 +62,7 @@
 @media (max-width: 720px) {
   :root {
     /* Two-row sticky header on phones; JS updates this to the measured height. */
-    --header-h: 7.35rem;
+    --header-h: 9rem;
   }
 }
 
@@ -75,17 +75,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
-}
-
-#reviews,
-#around,
-#homes,
-#contact,
-#seasons,
-#stays,
-#rates,
-#host {
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -188,7 +177,9 @@ h2,
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--accent);
   color: #fff;
   text-decoration: none;
@@ -199,6 +190,7 @@ h2,
   border-radius: 5px;
   border: 1px solid transparent;
   line-height: 1.2;
+  min-height: 44px;
 }
 
 .btn:hover,
@@ -1027,8 +1019,8 @@ blockquote .stars {
   grid-area: dots;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.15rem;
+  flex-wrap: nowrap;
+  gap: 0;
   margin-top: 0.15rem;
 }
 
@@ -1074,8 +1066,8 @@ blockquote .stars {
   line-height: 1.45;
 }
 
-/* Mobile */
-@media (max-width: 720px) {
+/* Desktop keeps parks and seasons above the home cards. */
+@media (min-width: 721px) {
   main#main {
     display: flex;
     flex-direction: column;
@@ -1085,14 +1077,18 @@ blockquote .stars {
   .intro { order: 2; }
   .ag-expo-note { order: 3; }
   .strip { order: 4; }
-  .homes { order: 5; }
-  .around { order: 6; }
-  .seasons { order: 7; }
+  .around { order: 5; }
+  .seasons { order: 6; }
+  .homes { order: 7; }
   .stay-types { order: 8; }
   .rates { order: 9; }
   .reviews { order: 10; }
   .host { order: 11; }
   .contact { order: 12; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
 
   .site-header {
     padding: 0.55rem 0.9rem 0.5rem;
@@ -1118,11 +1114,14 @@ blockquote .stars {
   }
 
   .site-nav a {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     display: inline-flex;
     align-items: center;
-    min-height: 2.5rem;
-    padding: 0.2rem 0.1rem;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.2rem 0.05rem;
+    white-space: nowrap;
   }
 
   .hero img {
@@ -1371,6 +1370,19 @@ blockquote .stars {
 /* Keep the six nav links on one row on phones */
 @media (max-width: 720px) {
   .site-nav {
-    column-gap: 0.28rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    column-gap: 0.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.74rem;
   }
 }

@@ -43,11 +43,13 @@
       var value = btn.getAttribute("data-copy-email") || "";
       copyText(value).then(function () {
         btn.textContent = "Copied";
+        btn.setAttribute("aria-live", "polite");
         window.setTimeout(function () {
           btn.textContent = original;
         }, 2000);
       }).catch(function () {
         btn.textContent = "Copy the address above";
+        btn.setAttribute("aria-live", "polite");
         window.setTimeout(function () {
           btn.textContent = original;
         }, 2500);

@@ -41,6 +41,7 @@
     </nav>
     <a href="/#contact" class="btn">Message me</a>
   </header>
+  <script>document.documentElement.style.setProperty("--header-h", Math.ceil(document.querySelector(".site-header").getBoundingClientRect().height) + "px");</script>
 
   <main id="main">
     <section class="hero" aria-label="Property photo">
@@ -71,6 +72,50 @@
       <span>Available now</span>
       <span>Close to Kaweah Health</span>
       <span>Monthly stays</span>
+    </section>
+
+    <section class="homes" id="homes" aria-label="The homes">
+      <h2>My homes</h2>
+      <div class="home-grid">
+        <article class="home-card">
+          <a class="home-card-link" href="/home-1">
+            <img
+              src="/images/home-1/card.jpg"
+              srcset="/images/home-1/card-800.jpg 800w, /images/home-1/card.jpg 1600w"
+              sizes="(max-width: 720px) 100vw, 32rem"
+              alt="Living room of the 3-bedroom with an office, a furnished monthly rental in Visalia"
+              width="1600"
+              height="1068"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="home-card-body">
+              <h3>The 3-bedroom with an office</h3>
+              <p>A fully furnished house about 8 minutes to Kaweah Health, with a real office if you need a quiet place to sit. Bring your bags — it’s ready.</p>
+              <span class="btn">See this home</span>
+            </div>
+          </a>
+        </article>
+        <article class="home-card">
+          <a class="home-card-link" href="/home-2">
+            <img
+              src="/images/home-2/card.jpg"
+              srcset="/images/home-2/card-800.jpg 800w, /images/home-2/card.jpg 1200w"
+              sizes="(max-width: 720px) 100vw, 32rem"
+              alt="Living room of the 3-bedroom with a patio, a furnished monthly rental in Visalia"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="home-card-body">
+              <h3>The 3-bedroom with a patio</h3>
+              <p>A fully furnished house about 10 minutes to Kaweah Health, with a patio and a fenced yard. Pets are welcome.</p>
+              <span class="btn">See this home</span>
+            </div>
+          </a>
+        </article>
+      </div>
     </section>
 
     <section class="around" id="around">
@@ -140,50 +185,6 @@
         <article>
           <h3>Winter</h3>
           <p>When the snow is in, Sequoia and Kings Canyon have designated snow-play areas. Down in the valley, February also brings the World Ag Expo in nearby Tulare.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="homes" id="homes" aria-label="The homes">
-      <h2>My homes</h2>
-      <div class="home-grid">
-        <article class="home-card">
-          <a class="home-card-link" href="/home-1">
-            <img
-              src="/images/home-1/card.jpg"
-              srcset="/images/home-1/card-800.jpg 800w, /images/home-1/card.jpg 1600w"
-              sizes="(max-width: 720px) 100vw, 32rem"
-              alt="Living room of the 3-bedroom with an office, a furnished monthly rental in Visalia"
-              width="1600"
-              height="1068"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="home-card-body">
-              <h3>The 3-bedroom with an office</h3>
-              <p>A fully furnished house about 8 minutes to Kaweah Health, with a real office if you need a quiet place to sit. Bring your bags — it’s ready.</p>
-              <span class="btn">See this home</span>
-            </div>
-          </a>
-        </article>
-        <article class="home-card">
-          <a class="home-card-link" href="/home-2">
-            <img
-              src="/images/home-2/card.jpg"
-              srcset="/images/home-2/card-800.jpg 800w, /images/home-2/card.jpg 1200w"
-              sizes="(max-width: 720px) 100vw, 32rem"
-              alt="Living room of the 3-bedroom with a patio, a furnished monthly rental in Visalia"
-              width="1200"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="home-card-body">
-              <h3>The 3-bedroom with a patio</h3>
-              <p>A fully furnished house about 10 minutes to Kaweah Health, with a patio and a fenced yard. Pets are welcome.</p>
-              <span class="btn">See this home</span>
-            </div>
-          </a>
         </article>
       </div>
     </section>
@@ -280,7 +281,7 @@
       <a class="email" href="mailto:buenobgoodllc@gmail.com">buenobgoodllc@gmail.com</a>
       <div class="contact-actions">
         <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Monthly%20rental%20inquiry">Message me</a>
-        <button class="btn btn-secondary" type="button" data-copy-email="buenobgoodllc@gmail.com">Copy email</button>
+        <button class="btn btn-secondary" type="button" data-copy-email="buenobgoodllc@gmail.com" aria-live="polite">Copy email</button>
         <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=buenobgoodllc@gmail.com&amp;su=Monthly%20rental%20inquiry">Open in Gmail</a>
       </div>
       <p class="contact-hint">If the mail app does not open, copy the email or use Gmail.</p>
