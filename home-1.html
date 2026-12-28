@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="theme-color" content="#f3ece3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lease a Month">
@@ -30,21 +30,30 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a href="index.html" class="logo">Lease a Month</a>
+    <a href="/" class="logo">Lease a Month</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#around">Around here</a>
-      <a href="index.html#homes" aria-current="page">My homes</a>
-      <a href="index.html#reviews">Reviews</a>
-      <a href="index.html#host">About</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/">Home</a>
+      <a href="/#around">Around here</a>
+      <a href="/#homes" aria-current="page">My homes</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#host">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
-    <a href="index.html#contact" class="btn">Message me</a>
+    <a href="/#contact" class="btn">Message me</a>
   </header>
 
   <main id="main">
     <section class="detail-hero">
-      <img src="images/home-1/01-living.jpg" alt="Furnished living room and kitchen of the 3-bedroom with an office in Visalia" width="1600" height="1068">
+      <img
+        src="/images/home-1/01-living.jpg"
+        srcset="/images/home-1/01-living-960.jpg 960w, /images/home-1/01-living.jpg 1600w"
+        sizes="100vw"
+        alt="Furnished living room and kitchen of the 3-bedroom with an office in Visalia"
+        width="1600"
+        height="1068"
+        fetchpriority="high"
+        decoding="async"
+      >
     </section>
 
     <article class="detail">
@@ -62,42 +71,47 @@
       <p>Hospitals nearby include Adventist Health Tulare, about 8 miles from Visalia, Adventist Health Hanford, about 20 miles, and Sierra View Medical Center in Porterville, about 24 miles.</p>
       <p>On a day off, downtown Visalia’s Main Street has plenty of places to eat, and there’s a Saturday farmers market. The entrance to Sequoia National Park is about 45 minutes east, the giant sequoia groves are about a 2-hour drive, and Kings Canyon and Yosemite are doable day trips from here too.</p>
       <p>This works well as travel nurse housing in Visalia, or as corporate housing if you’re here on a longer contract. Message me for pricing and I’ll get you a number based on how long you need the house.</p>
-      <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Inquiry%20about%20the%203-bedroom%20with%20an%20office">Message me about this home</a>
-      <p><a class="back-link" href="index.html#homes">← All homes</a></p>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Inquiry%20about%20the%203-bedroom%20with%20an%20office">Message me about this home</a>
+        <button class="btn btn-secondary" type="button" data-copy-email="buenobgoodllc@gmail.com">Copy email</button>
+        <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=buenobgoodllc@gmail.com&amp;su=Inquiry%20about%20the%203-bedroom%20with%20an%20office">Open in Gmail</a>
+      </div>
+      <p class="contact-hint">If the mail app does not open, copy <a href="mailto:buenobgoodllc@gmail.com">buenobgoodllc@gmail.com</a> or use Gmail.</p>
+      <p><a class="back-link" href="/#homes">← All homes</a></p>
     </article>
 
     <section class="gallery">
       <h2>A look around</h2>
       <div class="gallery-grid">
         <figure>
-          <img src="images/home-1/01-living.jpg" alt="Furnished living room and kitchen" width="1600" height="1068">
+          <img src="/images/home-1/01-living.jpg" alt="Furnished living room and kitchen" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/02-kitchen.jpg" alt="Kitchen with a breakfast bar" width="1600" height="1068">
+          <img src="/images/home-1/02-kitchen.jpg" alt="Kitchen with a breakfast bar" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/03-kitchen.jpg" alt="Kitchen and dining area" width="1600" height="1068">
+          <img src="/images/home-1/03-kitchen.jpg" alt="Kitchen and dining area" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/04-dining.jpg" alt="Dining area" width="1600" height="1068">
+          <img src="/images/home-1/04-dining.jpg" alt="Dining area" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/05-bedroom.jpg" alt="Primary bedroom" width="1600" height="1068">
+          <img src="/images/home-1/05-bedroom.jpg" alt="Primary bedroom" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/06-bedroom.jpg" alt="A guest bedroom" width="1600" height="1068">
+          <img src="/images/home-1/06-bedroom.jpg" alt="A guest bedroom" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/07-office.jpg" alt="Private office with a desk and chair" width="1600" height="1067">
+          <img src="/images/home-1/07-office.jpg" alt="Private office with a desk and chair" width="1600" height="1067" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/08-yard.jpg" alt="Fenced backyard and covered patios" width="1600" height="1068">
+          <img src="/images/home-1/08-yard.jpg" alt="Fenced backyard and covered patios" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/09-patio.jpg" alt="Covered patio" width="1600" height="1068">
+          <img src="/images/home-1/09-patio.jpg" alt="Covered patio" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="images/home-1/10-laundry.jpg" alt="Washer and dryer" width="1600" height="1068">
+          <img src="/images/home-1/10-laundry.jpg" alt="Washer and dryer" width="1600" height="1068" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -105,7 +119,8 @@
 
   <footer class="site-footer">
     <p>&copy; 2026 Buenobgood LLC</p>
-    <a href="privacy.html">Privacy</a>
+    <a href="/privacy">Privacy</a>
   </footer>
+  <script src="/site.js"></script>
 </body>
 </html>
