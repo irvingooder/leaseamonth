@@ -59,6 +59,13 @@
   --header-h: 4.15rem;
 }
 
+@media (max-width: 720px) {
+  :root {
+    /* Two-row sticky header on phones; JS updates this to the measured height. */
+    --header-h: 9rem;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -68,13 +75,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
-}
-
-#reviews,
-#around,
-#homes,
-#contact {
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -177,7 +177,9 @@ h2,
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--accent);
   color: #fff;
   text-decoration: none;
@@ -188,6 +190,7 @@ h2,
   border-radius: 5px;
   border: 1px solid transparent;
   line-height: 1.2;
+  min-height: 44px;
 }
 
 .btn:hover,
@@ -196,9 +199,27 @@ h2,
   color: #fff;
 }
 
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--bg);
+  color: var(--accent);
+}
+
 .btn:focus-visible,
 .logo:focus-visible,
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -499,6 +520,30 @@ cite span {
 
 .contact .email:hover {
   color: var(--accent);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.contact-hint {
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.detail .contact-actions {
+  justify-content: flex-start;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.detail .contact-hint {
+  margin: 0.85rem 0 0;
+  text-align: left;
 }
 
 /* Footer */
@@ -941,8 +986,10 @@ blockquote .stars {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line);
@@ -972,23 +1019,43 @@ blockquote .stars {
   grid-area: dots;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  flex-wrap: nowrap;
+  gap: 0;
   margin-top: 0.15rem;
 }
 
 .carousel-dot {
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #c8b8a6;
+  background: transparent;
   cursor: pointer;
+  position: relative;
 }
 
-.carousel-dot.is-active {
+.carousel-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #c8b8a6;
+  transform: translate(-50%, -50%);
+}
+
+.carousel-dot.is-active::after {
   background: var(--accent);
+}
+
+.carousel-dot:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .review-translation {
@@ -999,31 +1066,62 @@ blockquote .stars {
   line-height: 1.45;
 }
 
-/* Mobile */
-@media (max-width: 720px) {
-  .site-header {
-    padding: 0.65rem 1rem;
+/* Desktop keeps parks and seasons above the home cards. */
+@media (min-width: 721px) {
+  main#main {
+    display: flex;
+    flex-direction: column;
   }
 
+  .hero { order: 1; }
+  .intro { order: 2; }
+  .ag-expo-note { order: 3; }
+  .strip { order: 4; }
+  .around { order: 5; }
+  .seasons { order: 6; }
+  .homes { order: 7; }
+  .stay-types { order: 8; }
+  .rates { order: 9; }
+  .reviews { order: 10; }
+  .host { order: 11; }
+  .contact { order: 12; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+
   .site-header {
+    padding: 0.55rem 0.9rem 0.5rem;
     flex-wrap: wrap;
-    row-gap: 0.45rem;
+    row-gap: 0.3rem;
   }
 
   .logo {
     font-size: 1.28rem;
   }
 
+  .site-header .btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
   .site-nav {
     order: 3;
     flex: 1 1 100%;
     justify-content: space-between;
-    gap: 0.35rem 0.75rem;
-    padding-top: 0.15rem;
+    gap: 0.15rem 0.35rem;
+    padding-top: 0.1rem;
   }
 
   .site-nav a {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.2rem 0.05rem;
+    white-space: nowrap;
   }
 
   .hero img {
@@ -1146,9 +1244,9 @@ blockquote .stars {
   }
 
   .carousel-btn {
-    width: 2.15rem;
-    height: 2.15rem;
-    font-size: 1.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.55rem;
   }
 
   .carousel-slide {
@@ -1170,10 +1268,6 @@ blockquote .stars {
 }
 
 /* Meet your host */
-#host {
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
-}
-
 .host {
   max-width: 68rem;
   margin: 0 auto;
@@ -1276,6 +1370,19 @@ blockquote .stars {
 /* Keep the six nav links on one row on phones */
 @media (max-width: 720px) {
   .site-nav {
-    column-gap: 0.4rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    column-gap: 0.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.74rem;
   }
 }

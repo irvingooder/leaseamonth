@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <meta name="theme-color" content="#f3ece3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lease a Month">
@@ -30,36 +30,41 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a href="index.html" class="logo">Lease a Month</a>
+    <a href="/" class="logo">Lease a Month</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="index.html#around">Around here</a>
-      <a href="index.html#homes">My homes</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#host">About</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/#around">Around here</a>
+      <a href="/#homes">My homes</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#host">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
-    <a href="index.html#contact" class="btn">Message me</a>
+    <a href="/#contact" class="btn">Message me</a>
   </header>
+  <script>document.documentElement.style.setProperty("--header-h", Math.ceil(document.querySelector(".site-header").getBoundingClientRect().height) + "px");</script>
 
   <main id="main">
     <section class="hero" aria-label="Property photo">
       <img
-        src="images/hero.jpg"
+        src="/images/hero.jpg"
+        srcset="/images/hero-960.jpg 960w, /images/hero.jpg 1920w"
+        sizes="100vw"
         alt="Furnished living room and kitchen of a rental home in Visalia, California, with a gray sofa, breakfast bar, and dining area"
         width="1920"
         height="1281"
+        fetchpriority="high"
+        decoding="async"
       >
     </section>
 
     <section class="intro">
       <h1>My furnished homes in Visalia — a getaway, or a month</h1>
       <p>Visalia is in Tulare County, in California’s Central Valley — about 3 hours north of Los Angeles, about 4 hours from the Bay Area, and about 45 minutes south of Fresno. Come for a weekend near Sequoia, a Yosemite day trip, or a month in a real house. Travel nurses, contract work, or a simple vacation — my homes are already furnished and ready.</p>
-      <a href="#contact" class="btn">Message me</a>
+      <a href="/#contact" class="btn">Message me</a>
     </section>
 
     <div class="ag-expo-note" data-remove-after="2027-02-28">
-      <p>In town for the World Ag Expo in Tulare, February 9–11? <a href="#contact">Message me</a>, monthly or shorter.</p>
+      <p>In town for the World Ag Expo in Tulare, February 9–11? <a href="/#contact">Message me</a>, monthly or shorter.</p>
     </div>
 
     <section class="strip" aria-label="What’s included">
@@ -69,16 +74,64 @@
       <span>Monthly stays</span>
     </section>
 
+    <section class="homes" id="homes" aria-label="The homes">
+      <h2>My homes</h2>
+      <div class="home-grid">
+        <article class="home-card">
+          <a class="home-card-link" href="/home-1">
+            <img
+              src="/images/home-1/card.jpg"
+              srcset="/images/home-1/card-800.jpg 800w, /images/home-1/card.jpg 1600w"
+              sizes="(max-width: 720px) 100vw, 32rem"
+              alt="Living room of the 3-bedroom with an office, a furnished monthly rental in Visalia"
+              width="1600"
+              height="1068"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="home-card-body">
+              <h3>The 3-bedroom with an office</h3>
+              <p>A fully furnished house about 8 minutes to Kaweah Health, with a real office if you need a quiet place to sit. Bring your bags — it’s ready.</p>
+              <span class="btn">See this home</span>
+            </div>
+          </a>
+        </article>
+        <article class="home-card">
+          <a class="home-card-link" href="/home-2">
+            <img
+              src="/images/home-2/card.jpg"
+              srcset="/images/home-2/card-800.jpg 800w, /images/home-2/card.jpg 1200w"
+              sizes="(max-width: 720px) 100vw, 32rem"
+              alt="Living room of the 3-bedroom with a patio, a furnished monthly rental in Visalia"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="home-card-body">
+              <h3>The 3-bedroom with a patio</h3>
+              <p>A fully furnished house about 10 minutes to Kaweah Health, with a patio and a fenced yard. Pets are welcome.</p>
+              <span class="btn">See this home</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
     <section class="around" id="around">
       <h2>Your basecamp for Sequoia, Kings Canyon &amp; Yosemite</h2>
       <p class="around-lead">My homes are in Visalia, in Tulare County in California’s Central Valley — a comfortable house with a kitchen and a yard, and the Sierra Nevada as a day trip. You’re close enough for the parks, and close enough to town for dinner.</p>
 
       <figure class="around-photo">
         <img
-          src="images/parks/sequoia-grove-banner.jpg"
+          src="/images/parks/sequoia-grove-banner.jpg"
+          srcset="/images/parks/sequoia-grove-banner-960.jpg 960w, /images/parks/sequoia-grove-banner.jpg 1600w"
+          sizes="(max-width: 720px) 100vw, min(68rem, 100vw)"
           alt="Giant sequoia trees in Sequoia National Park, including the General Sherman Tree, against a blue sky"
-          width="1920"
-          height="1080"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
         >
         <figcaption>Giant sequoias in Sequoia National Park, including the General Sherman Tree. Photo by Daniel G. Rego, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> (public domain), via <a href="https://commons.wikimedia.org/wiki/File:General_Sherman_Sequoia_Tree.jpg">Wikimedia Commons</a>. Cropped for the banner.</figcaption>
       </figure>
@@ -136,32 +189,6 @@
       </div>
     </section>
 
-    <section class="homes" id="homes" aria-label="The homes">
-      <h2>My homes</h2>
-      <div class="home-grid">
-        <article class="home-card">
-          <a class="home-card-link" href="home-1.html">
-            <img src="images/home-1/card.jpg" alt="Living room of the 3-bedroom with an office, a furnished monthly rental in Visalia" width="1600" height="1068">
-            <div class="home-card-body">
-              <h3>The 3-bedroom with an office</h3>
-              <p>A fully furnished house about 8 minutes to Kaweah Health, with a real office if you need a quiet place to sit. Bring your bags — it’s ready.</p>
-              <span class="btn">See this home</span>
-            </div>
-          </a>
-        </article>
-        <article class="home-card">
-          <a class="home-card-link" href="home-2.html">
-            <img src="images/home-2/card.jpg" alt="Living room of the 3-bedroom with a patio, a furnished monthly rental in Visalia" width="1200" height="800">
-            <div class="home-card-body">
-              <h3>The 3-bedroom with a patio</h3>
-              <p>A fully furnished house about 10 minutes to Kaweah Health, with a patio and a fenced yard. Pets are welcome.</p>
-              <span class="btn">See this home</span>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
-
     <section class="stay-types" id="stays">
       <h2>Weekend getaways or monthly stays</h2>
       <p>My homes work for a weekend getaway, a week with family, or a month or more if you’re in town for work. Travel nurses and contract stays are still a big part of what I do — and so is a simple vacation. Message me with your dates and I’ll get you a number.</p>
@@ -170,7 +197,7 @@
     <section class="rates" id="rates">
       <h2>Monthly rates</h2>
       <p>Rates depend on the home and how long you need it. Shoot me a message and I’ll get you a number same day.</p>
-      <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Monthly%20rental%20inquiry">Message me</a>
+      <a class="btn" href="/#contact">Message me</a>
     </section>
 
     <section class="reviews" id="reviews">
@@ -252,15 +279,21 @@
       <h2>Interested? Send me a message</h2>
       <p class="lead">Tell me when you’re arriving and how long you need the house. I’ll get back to you.</p>
       <a class="email" href="mailto:buenobgoodllc@gmail.com">buenobgoodllc@gmail.com</a>
-      <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Monthly%20rental%20inquiry">Message me</a>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:buenobgoodllc@gmail.com?subject=Monthly%20rental%20inquiry">Message me</a>
+        <button class="btn btn-secondary" type="button" data-copy-email="buenobgoodllc@gmail.com" aria-live="polite">Copy email</button>
+        <a class="btn btn-secondary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=buenobgoodllc@gmail.com&amp;su=Monthly%20rental%20inquiry">Open in Gmail</a>
+      </div>
+      <p class="contact-hint">If the mail app does not open, copy the email or use Gmail.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>&copy; 2026 Buenobgood LLC</p>
-    <a href="privacy.html">Privacy</a>
+    <a href="/privacy">Privacy</a>
   </footer>
 
+  <script src="/site.js"></script>
   <script>
     (function () {
       var note = document.querySelector(".ag-expo-note");
